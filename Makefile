@@ -1,7 +1,7 @@
 .PHONY: run install
 
 run:
-	PYTHONPATH=src python -m clockin $(ARGS)
+	uv run clockin greet User
 
 install:
-	pip install --editable .
+	uv sync

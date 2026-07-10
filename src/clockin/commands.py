@@ -3,14 +3,28 @@ from typing_extensions import Annotated
 from datetime import datetime
 
 
-def clock_in():
+def clock_in(
+    force: Annotated[
+        bool,
+        typer.Option(
+            help="force time update for if user accidentally clocked in already"
+        ),
+    ] = False,
+):
     now = datetime.now()
     dateNow = now.strftime("%Y-%m-%d")
     timeNow = now.strftime("%H:%M")
     print(f"Clocking in on {dateNow} at {timeNow}")
 
 
-def greet(
+def clock_out():
+    print(
+        "Clocking out(though not really because this method hasn't been implemented yet)"
+    )
+
+
+# gives an example of how to define arguments with Typer
+def example_greet(
     name: Annotated[
         str,
         typer.Argument(
@@ -38,3 +52,7 @@ def greet(
     greeting += f"{name}!"
     for i in range(0, count):
         print(greeting)
+
+
+def add_one(number):
+    return

@@ -1,7 +1,24 @@
-[project.scripts]
-greet = "clockin.cli:app"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "clock-in"
 version = "0.1"
-dependencies = ["typer", "typing_extensions"]
+authors = [
+    {name="Alexander Troup", email="fake.email@email.com"}
+]
+description = "A package for daily clocking in to work."
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+ "typer>=0.26.8",
+ "typing-extensions>=4.16.0",
+]
+
+[project.scripts]
+clockin = "clockin.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clockin"]
